@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電子型錄＋動態說資 - 多頁面流程 Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .wf-block {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+    }
+    .wf-slot {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+    }
+    .wf-core {
+      background: #fff1f2;
+      border: 2px solid #e11d48;
+      border-radius: 14px;
+    }
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- 頂部檢視控制列 -->
+  <header class="sticky top-0 z-50 bg-slate-900 text-white px-4 py-3 border-b border-slate-700 shadow-sm">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="bg-teal-600 text-white text-xs font-bold px-2.5 py-1 rounded">應用場景-2｜多頁流程</span>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold">電子型錄＋動態說資｜多頁面流程 Wireframe（目標用戶：業務）</h1>
+          <p class="text-xs text-slate-300">WEB / APP 共版 ・ 點擊上方步驟或畫面按鈕切換頁面</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 p-1 rounded-lg flex text-xs font-medium">
+        <button id="btn-tablet" onclick="setViewport('tablet')" class="px-3 py-1 rounded bg-teal-600 text-white cursor-pointer">平板 / 桌面版</button>
+        <button id="btn-mobile" onclick="setViewport('mobile')" class="px-3 py-1 rounded text-slate-300 hover:text-white cursor-pointer">手機版</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 流程地圖導覽列（可隨時點擊切換檢視各頁面） -->
+  <section class="max-w-5xl mx-auto px-4 pt-5">
+    <div class="bg-white rounded-xl border border-slate-300 p-3 shadow-sm">
+      <div class="text-xs font-bold text-slate-500 mb-2">流程頁面總覽（點擊切換檢視各頁骨架）：</div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <button onclick="goPage('p1')" id="flow-p1" class="flow-tab px-3 py-2 rounded-lg bg-slate-900 text-white cursor-pointer">Page 1｜封面</button>
+        <span class="text-slate-400">➔</span>
+        <button onclick="goPage('p2')" id="flow-p2" class="flow-tab px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Page 2｜挑主題與團</button>
+        <span class="text-slate-400">➔</span>
+        <button onclick="goPage('p3')" id="flow-p3" class="flow-tab px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Page 3｜產品亮點與總覽</button>
+        <span class="text-slate-400">⇄</span>
+        <button onclick="goPage('p4')" id="flow-p4" class="flow-tab px-3 py-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 cursor-pointer">Page 4｜每日行程＋動態地圖</button>
+        <span class="text-slate-400">⇄</span>
+        <button onclick="goPage('p5')" id="flow-p5" class="flow-tab px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Page 5｜售況與成團</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 概念骨架畫布 -->
+  <main id="wireframe-canvas" class="max-w-5xl mx-auto px-4 pt-5 transition-all duration-300">
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-md overflow-hidden">
+
+      <!-- 共用 App / Web 頂部狀態與非線性跳查導覽列 -->
+      <div class="bg-slate-100 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 font-bold text-slate-700">
+          <button onclick="goPage('p2')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-50 cursor-pointer">‹ 目錄</button>
+          <span id="current-page-label" class="text-slate-900">Page 1｜封面</span>
+        </div>
+        <!-- 進入單團後的非線性跳查導覽 -->
+        <div id="nonlinear-nav" class="hidden flex-wrap items-center gap-1.5 font-bold">
+          <span class="text-slate-400 mr-1">非線性跳查：</span>
+          <button onclick="goPage('p3')" class="px-2.5 py-1 rounded bg-white border border-slate-300 hover:border-teal-600 cursor-pointer">亮點總覽</button>
+          <button onclick="goPage('p4')" class="px-2.5 py-1 rounded bg-white border border-slate-300 hover:border-teal-600 cursor-pointer">某一天 / 地圖</button>
+          <button onclick="goPage('p5')" class="px-2.5 py-1 rounded bg-white border border-slate-300 hover:border-teal-600 cursor-pointer">售價 / 成團</button>
+          <button onclick="toggleShareModal()" class="px-2.5 py-1 rounded bg-rose-600 text-white cursor-pointer">分享說資連結</button>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 1：封面 ==================== -->
+      <div id="p1" class="page-view active p-6 space-y-4">
+        <div class="text-xs font-bold text-teal-700">PAGE 1｜封面（開場定調）</div>
+        <section class="wf-block p-6 min-h-[300px] flex flex-col justify-between">
+          <div class="wf-slot p-8 text-center flex-grow flex flex-col items-center justify-center gap-3">
+            <span class="text-base font-bold text-slate-800">電子型錄主視覺 ／ 品牌與當季主打主題定調</span>
+            <span class="text-xs text-slate-500">業務開啟平版 App 或 Web 進入銷售情境</span>
+          </div>
+          <div class="pt-4 flex justify-end">
+            <button onclick="goPage('p2')" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 cursor-pointer">
+              進入挑主題與團 ➔
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 2：挑主題與團 ==================== -->
+      <div id="p2" class="page-view p-6 space-y-4">
+        <div class="text-xs font-bold text-teal-700">PAGE 2｜挑主題與團（系列團目錄）</div>
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">主題篩選列</div>
+          <div class="wf-slot p-3 text-center text-xs font-bold text-slate-700">
+            [ 依目的地 ] ｜ [ 依目標客群 ] ｜ [ 依旅遊玩法 ] ｜ [ 旅展／當季促銷主題 ]
+          </div>
+        </section>
+
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">系列團產品列表（瀑布流排版・統一卡片高度・點擊任一團進入介紹）</div>
+          <div id="masonry-products" class="columns-1 md:columns-3 gap-3 space-y-3">
+            <div onclick="goPage('p3')" class="wf-slot break-inside-avoid p-4 h-[145px] flex flex-col justify-between cursor-pointer hover:border-teal-600 hover:bg-teal-50/30">
+              <div>
+                <span class="inline-block text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded mb-1.5">主打系列</span>
+                <div class="text-sm font-bold text-slate-800">系列團卡片 A（大圖＋賣點標籤）</div>
+              </div>
+              <span class="text-xs text-teal-700 font-bold">點擊進入單團頁 ➔</span>
+            </div>
+
+            <div onclick="goPage('p3')" class="wf-slot break-inside-avoid p-4 h-[145px] flex flex-col justify-between cursor-pointer hover:border-teal-600 hover:bg-teal-50/30">
+              <div>
+                <span class="inline-block text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded mb-1.5">精選優惠</span>
+                <div class="text-sm font-bold text-slate-800">系列團卡片 B（精簡促銷）</div>
+              </div>
+              <span class="text-xs text-teal-700 font-bold">點擊進入單團頁 ➔</span>
+            </div>
+
+            <div onclick="goPage('p3')" class="wf-slot break-inside-avoid p-4 h-[145px] flex flex-col justify-between cursor-pointer hover:border-teal-600 hover:bg-teal-50/30">
+              <div>
+                <span class="inline-block text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded mb-1.5">主題包裝</span>
+                <div class="text-sm font-bold text-slate-800">系列團卡片 C（多日亮點摘要）</div>
+              </div>
+              <span class="text-xs text-teal-700 font-bold">點擊進入單團頁 ➔</span>
+            </div>
+
+            <div onclick="goPage('p3')" class="wf-slot break-inside-avoid p-4 h-[145px] flex flex-col justify-between cursor-pointer hover:border-teal-600 hover:bg-teal-50/30">
+              <div>
+                <span class="inline-block text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded mb-1.5">早鳥專案</span>
+                <div class="text-sm font-bold text-slate-800">系列團卡片 D（早鳥優惠團）</div>
+              </div>
+              <span class="text-xs text-teal-700 font-bold">點擊進入單團頁 ➔</span>
+            </div>
+
+            <div onclick="goPage('p3')" class="wf-slot break-inside-avoid p-4 h-[145px] flex flex-col justify-between cursor-pointer hover:border-teal-600 hover:bg-teal-50/30">
+              <div>
+                <span class="inline-block text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded mb-1.5">熱銷快滿</span>
+                <div class="text-sm font-bold text-slate-800">系列團卡片 E（主視覺＋成團進度）</div>
+              </div>
+              <span class="text-xs text-teal-700 font-bold">點擊進入單團頁 ➔</span>
+            </div>
+
+            <div onclick="goPage('p3')" class="wf-slot break-inside-avoid p-4 h-[145px] flex flex-col justify-between cursor-pointer hover:border-teal-600 hover:bg-teal-50/30">
+              <div>
+                <span class="inline-block text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded mb-1.5">主題體驗</span>
+                <div class="text-sm font-bold text-slate-800">系列團卡片 F（特色體驗團）</div>
+              </div>
+              <span class="text-xs text-teal-700 font-bold">點擊進入單團頁 ➔</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 3：產品亮點與總覽 ==================== -->
+      <div id="p3" class="page-view p-6 space-y-4">
+        <div class="text-xs font-bold text-teal-700">PAGE 3｜單團亮點與總覽（業務銷售開場）</div>
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">團名與核心賣點包裝</div>
+          <div class="wf-slot p-8 min-h-[260px] flex items-center justify-center text-center">
+            <span class="text-sm font-bold text-slate-800">產品名稱 ＋ 核心行程亮點包裝（方便業務 1 對 1 帶看賣點）</span>
+          </div>
+        </section>
+
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">快速導引至對話下一個焦點</div>
+          <div class="grid-resp grid grid-cols-1 md:grid-cols-2 gap-3">
+            <button onclick="goPage('p4')" class="wf-core p-4 text-left cursor-pointer hover:bg-rose-100/70">
+              <div class="text-xs font-bold text-rose-700 mb-1">前往看行程與路線 ➔</div>
+              <div class="text-sm font-bold text-slate-800">進入「每日行程 ＋ 行程動態地圖」</div>
+            </button>
+            <button onclick="goPage('p5')" class="wf-slot p-4 text-left cursor-pointer hover:border-slate-600">
+              <div class="text-xs font-bold text-slate-500 mb-1">客人直接問日期價格 ➔</div>
+              <div class="text-sm font-bold text-slate-800">直接跳查「銷售方案、售價與成團」</div>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 4：看行程與路線（核心共用模組） ==================== -->
+      <div id="p4" class="page-view p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-rose-700">PAGE 4｜看行程與路線（共用動態說資模組）</span>
+          <button onclick="toggleShareModal()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">
+            分享動態說資連結給客人
+          </button>
+        </div>
+
+        <section class="wf-core p-4 space-y-3">
+          <div class="wf-slot bg-white p-2.5 text-center text-xs font-bold text-slate-700">
+            [ 天數快速切換：DAY 1 ｜ DAY 2 ｜ DAY 3 ｜ DAY 4 ｜ DAY 5 ]
+          </div>
+          <div class="grid-resp grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-7 wf-slot bg-white p-6 flex items-center justify-center min-h-[170px]">
+              <span class="text-sm font-bold text-slate-800">動態說資（每日行程內容、餐食、住宿、特殊提醒）</span>
+            </div>
+            <div class="md:col-span-5 wf-slot bg-white p-6 flex items-center justify-center min-h-[170px]">
+              <span class="text-sm font-bold text-slate-800">行程動態地圖（與天數／景點聯動）</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap justify-between gap-2 pt-1">
+          <button onclick="goPage('p3')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            ‹ 回產品亮點總覽
+          </button>
+          <button onclick="goPage('p5')" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">
+            前往確認售況與成團 ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 5：確認售況與成團 ==================== -->
+      <div id="p5" class="page-view p-6 space-y-4">
+        <div class="text-xs font-bold text-teal-700">PAGE 5｜確認售況與成團（促成與跟進）</div>
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">梯次與售況列表</div>
+          <div class="wf-slot p-6 text-center min-h-[130px] flex items-center justify-center">
+            <span class="text-sm font-bold text-slate-800">銷售方案 ｜ 出發日期 ｜ 售價 ｜ 可報名人數 ｜ 成團狀態</span>
+          </div>
+        </section>
+
+        <section class="wf-block p-4 bg-slate-50/70">
+          <div class="text-xs font-bold text-slate-500 mb-2">後續動作與其他</div>
+          <div class="grid-resp grid grid-cols-1 md:grid-cols-2 gap-3">
+            <button onclick="toggleShareModal()" class="wf-slot bg-white p-3.5 text-center text-xs font-bold text-rose-700 cursor-pointer hover:bg-rose-50">
+              分享行程／動態說資連結給客人報價或留存
+            </button>
+            <div class="wf-slot bg-white p-3.5 text-center text-xs font-bold text-slate-700">
+              其他補充資訊（轉電腦下訂查詢 / 旅遊須知）
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 分享連結示意彈窗 -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-300 max-w-md w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-900">分享動態說資連結（跨端無縫體驗）</span>
+        <button onclick="toggleShareModal()" class="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="wf-slot p-4 text-xs text-slate-700 space-y-1.5">
+        <p class="font-bold text-slate-900">業務在平板 App 觸發分享 ➔ 客人以手機 / 電腦 Web 開啟</p>
+        <p>可透過 LINE / 訊息傳送連結，客人免下載 App 直接瀏覽對應動態說資。</p>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="toggleShareModal()" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pageTitles = {
+      p1: 'Page 1｜封面',
+      p2: 'Page 2｜挑主題與團',
+      p3: 'Page 3｜產品亮點與總覽',
+      p4: 'Page 4｜每日行程＋動態地圖',
+      p5: 'Page 5｜確認售況與成團'
+    };
+
+    function goPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      document.getElementById('current-page-label').textContent = pageTitles[pageId];
+
+      // 進入單團後（p3, p4, p5）顯示非線性跳查導覽列
+      const nonlinearNav = document.getElementById('nonlinear-nav');
+      if (['p3', 'p4', 'p5'].includes(pageId)) {
+        nonlinearNav.classList.remove('hidden');
+        nonlinearNav.classList.add('flex');
+      } else {
+        nonlinearNav.classList.add('hidden');
+        nonlinearNav.classList.remove('flex');
+      }
+
+      // 更新上方流程標籤高亮
+      document.querySelectorAll('.flow-tab').forEach(tab => {
+        tab.className = 'flow-tab px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      const activeTab = document.getElementById('flow-' + pageId);
+      if (activeTab) {
+        activeTab.className = pageId === 'p4'
+          ? 'flow-tab px-3 py-2 rounded-lg bg-rose-600 text-white cursor-pointer'
+          : 'flow-tab px-3 py-2 rounded-lg bg-slate-900 text-white cursor-pointer';
+      }
+    }
+
+    function setViewport(mode) {
+      const canvas = document.getElementById('wireframe-canvas');
+      const btnTablet = document.getElementById('btn-tablet');
+      const btnMobile = document.getElementById('btn-mobile');
+      const grids = document.querySelectorAll('.grid-resp');
+      const masonry = document.getElementById('masonry-products');
+
+      if (mode === 'mobile') {
+        canvas.classList.remove('max-w-5xl');
+        canvas.classList.add('max-w-[420px]');
+        btnMobile.className = 'px-3 py-1 rounded bg-teal-600 text-white cursor-pointer';
+        btnTablet.className = 'px-3 py-1 rounded text-slate-300 hover:text-white cursor-pointer';
+        masonry?.classList.remove('md:columns-3');
+        grids.forEach(g => {
+          g.classList.remove('md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-12');
+        });
+      } else {
+        canvas.classList.remove('max-w-[420px]');
+        canvas.classList.add('max-w-5xl');
+        btnTablet.className = 'px-3 py-1 rounded bg-teal-600 text-white cursor-pointer';
+        btnMobile.className = 'px-3 py-1 rounded text-slate-300 hover:text-white cursor-pointer';
+        masonry?.classList.add('md:columns-3');
+        grids[0]?.classList.add('md:grid-cols-2');
+        grids[1]?.classList.add('md:grid-cols-12');
+        grids[2]?.classList.add('md:grid-cols-2');
+      }
+    }
+
+    function toggleShareModal() {
+      document.getElementById('share-modal').classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
