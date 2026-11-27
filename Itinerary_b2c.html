@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>產品行程特色頁 - 段落概念 Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .wf-block {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+    }
+    .wf-slot {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+    }
+    .wf-core {
+      background: #fff1f2;
+      border: 2px solid #e11d48;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- 頂部檢視控制列 -->
+  <header class="sticky top-0 z-50 bg-slate-900 text-white px-4 py-3 border-b border-slate-700 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="bg-teal-600 text-white text-xs font-bold px-2.5 py-1 rounded">LO-FI WIREFRAME</span>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold">產品行程特色頁｜段落概念結構（目標用戶：線上客人）</h1>
+          <p class="text-xs text-slate-300">維持既有線上銷售體驗 ・ 導航方式：由上而下的瀏覽體驗</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 p-1 rounded-lg flex text-xs font-medium">
+        <button id="btn-desktop" onclick="setViewport('desktop')" class="px-3 py-1 rounded bg-teal-600 text-white cursor-pointer">桌面版結構</button>
+        <button id="btn-mobile" onclick="setViewport('mobile')" class="px-3 py-1 rounded text-slate-300 hover:text-white cursor-pointer">手機版結構</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 概念骨架畫布 -->
+  <main id="wireframe-canvas" class="max-w-4xl mx-auto px-4 pt-6 transition-all duration-300">
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-md overflow-hidden">
+
+      <!-- 頁首示意 -->
+      <div class="bg-slate-100 border-b border-slate-200 px-5 py-3 flex items-center justify-between text-xs text-slate-500 font-medium">
+        <span>[ 頁首 / 導覽列 ]</span>
+        <span>由上而下瀏覽</span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+
+        <!-- 段落 1 -->
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">01｜首屏資訊區</div>
+          <div id="grid-1" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 wf-slot p-4 flex items-center justify-center min-h-[88px]">
+              <span class="text-sm font-bold text-slate-700">產品名稱 ＋ 主視覺</span>
+            </div>
+            <div class="md:col-span-7 wf-slot p-4 flex items-center justify-between gap-3 min-h-[88px]">
+              <span class="text-sm font-bold text-slate-700">出團月曆列表 ＋ 售價</span>
+              <span class="px-3 py-1.5 rounded bg-slate-800 text-white text-xs font-bold shrink-0">訂購按鈕</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 段落 2 -->
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">02｜行程亮點</div>
+          <div class="wf-slot p-5 text-center">
+            <span class="text-sm font-bold text-slate-700">包裝過的行程特色 DM 區塊</span>
+          </div>
+        </section>
+
+        <!-- 段落 3（核心共用模組） -->
+        <section class="wf-core p-4">
+          <div class="text-xs font-bold text-rose-700 mb-2">03｜每日行程 ＋ 行程動態地圖（同動態說資）</div>
+          <div id="grid-3" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-7 wf-slot bg-white p-5 flex items-center justify-center min-h-[110px]">
+              <span class="text-sm font-bold text-slate-800">每日行程內容</span>
+            </div>
+            <div class="md:col-span-5 wf-slot bg-white p-5 flex items-center justify-center min-h-[110px]">
+              <span class="text-sm font-bold text-slate-800">行程動態地圖</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 段落 4 -->
+        <section class="wf-block p-4">
+          <div class="text-xs font-bold text-slate-500 mb-2">04｜旅遊資訊</div>
+          <div class="wf-slot p-4 text-center">
+            <span class="text-sm font-bold text-slate-700">行程特殊提醒、安全守則、簽證、保險、小費、電話、電壓時差、食衣住行</span>
+          </div>
+        </section>
+
+        <!-- 段落 5 -->
+        <section class="wf-block p-4 bg-slate-50/70">
+          <div class="text-xs font-bold text-slate-500 mb-2">05｜推薦行程</div>
+          <div class="wf-slot bg-white p-4 text-center">
+            <span class="text-sm font-bold text-slate-700">同產線或目的地推薦產品</span>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function setViewport(mode) {
+      const canvas = document.getElementById('wireframe-canvas');
+      const btnDesktop = document.getElementById('btn-desktop');
+      const btnMobile = document.getElementById('btn-mobile');
+      const grid1 = document.getElementById('grid-1');
+      const grid3 = document.getElementById('grid-3');
+
+      if (mode === 'mobile') {
+        canvas.classList.remove('max-w-4xl');
+        canvas.classList.add('max-w-[420px]');
+        btnMobile.className = 'px-3 py-1 rounded bg-teal-600 text-white cursor-pointer';
+        btnDesktop.className = 'px-3 py-1 rounded text-slate-300 hover:text-white cursor-pointer';
+        grid1.classList.remove('md:grid-cols-12');
+        grid3.classList.remove('md:grid-cols-12');
+      } else {
+        canvas.classList.remove('max-w-[420px]');
+        canvas.classList.add('max-w-4xl');
+        btnDesktop.className = 'px-3 py-1 rounded bg-teal-600 text-white cursor-pointer';
+        btnMobile.className = 'px-3 py-1 rounded text-slate-300 hover:text-white cursor-pointer';
+        grid1.classList.add('md:grid-cols-12');
+        grid3.classList.add('md:grid-cols-12');
+      }
+    }
+  </script>
+</body>
+</html>
